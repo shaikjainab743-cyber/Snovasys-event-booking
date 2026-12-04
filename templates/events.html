@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Booking System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2ff;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #244b9b;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .event {
+            background: white;
+            width: 320px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #c5d1e5;
+        }
+
+        .event h2 {
+            color: #244b9b;
+        }
+
+        .event p {
+            color: #555;
+        }
+
+        .booking-form {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            background: #244b9b;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #163574;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Welcome to Event Booking System</h1>
+
+<div class="container">
+
+    <div class="event">
+        <h2>Python Workshop</h2>
+        <p>Date: 15 December 2026</p>
+        <p>Available Seats: 30</p>
+
+        <form class="booking-form" action="/book/1" method="POST">
+            <label>Your Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Number of Seats</label>
+            <input type="number" name="seats" min="1" max="30" value="1" required>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </div>
+
+    <div class="event">
+        <h2>AI & ML Workshop</h2>
+        <p>Date: 20 December 2026</p>
+        <p>Available Seats: 25</p>
+
+        <form class="booking-form" action="/book/2" method="POST">
+            <label>Your Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Number of Seats</label>
+            <input type="number" name="seats" min="1" max="25" value="1" required>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </div>
+
+    <div class="event">
+        <h2>Web Development</h2>
+        <p>Date: 25 December 2026</p>
+        <p>Available Seats: 40</p>
+
+        <form class="booking-form" action="/book/3" method="POST">
+            <label>Your Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Number of Seats</label>
+            <input type="number" name="seats" min="1" max="40" value="1" required>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
+```
