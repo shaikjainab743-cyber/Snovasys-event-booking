@@ -1,4 +1,5 @@
 
+
 from flask import Flask, render_template, request
 from database import get_db_connection, create_tables
 from werkzeug.security import generate_password_hash
@@ -8,21 +9,17 @@ app = Flask(__name__)
 # Create database tables automatically
 create_tables()
 
-
 @app.route('/')
 def home():
     return "Welcome to Snovasys Hackathon!"
-
 
 @app.route('/database')
 def database():
     return "Database connected successfully!"
 
-
 @app.route('/events')
 def events():
     return render_template('events.html')
-
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -40,7 +37,10 @@ def register():
 
         try:
             conn.execute(
-                "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
+                """
+                INSERT INTO users (name, email, password)
+                VALUES (%s, %s, %s)
+                """,
                 (name, email, hashed_password)
             )
             conn.commit()
@@ -55,7 +55,6 @@ def register():
             conn.close()
 
     return render_template('register.html')
-
 
 @app.route('/book/<int:event_id>', methods=['GET', 'POST'])
 def book(event_id):
@@ -79,10 +78,8 @@ def book(event_id):
         conn = get_db_connection()
 
         try:
-            conn.execute("BEGIN IMMEDIATE")
-
             user = conn.execute(
-                "SELECT id FROM users WHERE email = ? AND name = ?",
+                "SELECT id FROM users WHERE email = %s AND name = %s",
                 (email, name)
             ).fetchone()
 
@@ -91,7 +88,7 @@ def book(event_id):
                 return "Please register with this name and email first."
 
             event = conn.execute(
-                "SELECT id FROM events WHERE id = ?",
+                "SELECT id FROM events WHERE id = %s FOR UPDATE",
                 (event_id,)
             ).fetchone()
 
@@ -102,11 +99,10 @@ def book(event_id):
             booking_key = f"{user['id']}-{event_id}"
 
             existing = conn.execute(
-                "SELECT id, seats FROM bookings WHERE booking_key = ?",
+                "SELECT id, seats FROM bookings WHERE booking_key = %s",
                 (booking_key,)
             ).fetchone()
 
-            # Prevent duplicate bookings when a request is retried
             if existing:
                 conn.commit()
                 return (
@@ -115,12 +111,11 @@ def book(event_id):
                     f"Seats: {existing['seats']}"
                 )
 
-            # Reduce seats only when enough seats are available
             result = conn.execute(
                 """
                 UPDATE events
-                SET remaining = remaining - ?
-                WHERE id = ? AND remaining >= ?
+                SET remaining = remaining - %s
+                WHERE id = %s AND remaining >= %s
                 """,
                 (seats, event_id, seats)
             )
@@ -133,12 +128,13 @@ def book(event_id):
                 """
                 INSERT INTO bookings
                 (user_id, event_id, booking_key, seats)
-                VALUES (?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s)
+                RETURNING id
                 """,
                 (user['id'], event_id, booking_key, seats)
             )
 
-            booking_id = cursor.lastrowid
+            booking_id = cursor.fetchone()['id']
             conn.commit()
 
             return f"Booking successful! Booking ID: {booking_id}"
@@ -152,7 +148,6 @@ def book(event_id):
             conn.close()
 
     return f"Booking page for event {event_id}"
-
 
 if __name__ == '__main__':
     app.run(
