@@ -2,12 +2,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Event Booking System</title>
-
+    <title>Snovasys Event Booking</title>
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             font-family: Arial, sans-serif;
@@ -17,9 +14,15 @@
             padding: 20px;
         }
 
-        h1 {
-            color: #244b9b;
-            margin-bottom: 30px;
+        h1, h2 { color: #244b9b; }
+
+        .section {
+            background: white;
+            max-width: 700px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #c5d1e5;
         }
 
         .container {
@@ -37,24 +40,11 @@
             box-shadow: 0 3px 12px #c5d1e5;
         }
 
-        .event h2 {
-            color: #244b9b;
-        }
-
-        .event p {
-            color: #555;
-        }
-
-        .booking-form {
-            margin-top: 20px;
-            text-align: left;
-        }
-
         label {
             display: block;
+            text-align: left;
             margin: 12px 0 5px;
             font-weight: bold;
-            color: #333;
         }
 
         input {
@@ -62,7 +52,6 @@
             padding: 12px;
             border: 1px solid #ccc;
             border-radius: 7px;
-            font-size: 14px;
         }
 
         button {
@@ -77,15 +66,33 @@
             font-size: 16px;
         }
 
-        button:hover {
-            background: #163574;
-        }
+        button:hover { background: #163574; }
     </style>
 </head>
 
 <body>
 
-<h1>Welcome to Event Booking System</h1>
+<h1>Welcome to Snovasys Event Booking</h1>
+<p>Register and book your favourite workshops!</p>
+
+<div class="section">
+    <h2>User Registration</h2>
+
+    <form action="/register" method="POST">
+        <label>Your Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Register Now</button>
+    </form>
+</div>
+
+<h1>Available Events</h1>
 
 <div class="container">
 
@@ -94,7 +101,7 @@
         <p>Date: 15 December 2026</p>
         <p>Available Seats: 30</p>
 
-        <form class="booking-form" action="/book/1" method="POST">
+        <form action="/book/1" method="POST">
             <label>Your Name</label>
             <input type="text" name="name" required>
 
@@ -113,7 +120,7 @@
         <p>Date: 20 December 2026</p>
         <p>Available Seats: 25</p>
 
-        <form class="booking-form" action="/book/2" method="POST">
+        <form action="/book/2" method="POST">
             <label>Your Name</label>
             <input type="text" name="name" required>
 
@@ -132,7 +139,7 @@
         <p>Date: 25 December 2026</p>
         <p>Available Seats: 40</p>
 
-        <form class="booking-form" action="/book/3" method="POST">
+        <form action="/book/3" method="POST">
             <label>Your Name</label>
             <input type="text" name="name" required>
 
@@ -150,4 +157,3 @@
 
 </body>
 </html>
-```

@@ -11,7 +11,7 @@ create_tables()
 
 @app.route('/')
 def home():
-    return "Welcome to Snovasys Hackathon!"
+    return render_template('events.html')
 
 @app.route('/database')
 def database():
