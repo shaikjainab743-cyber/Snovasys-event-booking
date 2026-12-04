@@ -1,25 +1,31 @@
 
-
 from flask import Flask, render_template, request
 from database import get_db_connection, create_tables
 from werkzeug.security import generate_password_hash
 
 app = Flask(__name__)
 
-# Create database tables automatically
 create_tables()
+
+
+def show_page(message=None):
+    return render_template("events.html", message=message)
+
 
 @app.route('/')
 def home():
-    return render_template('events.html')
+    return show_page()
+
 
 @app.route('/database')
 def database():
     return "Database connected successfully!"
 
+
 @app.route('/events')
 def events():
-    return render_template('events.html')
+    return show_page()
+
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -30,7 +36,7 @@ def register():
         password = request.form.get('password')
 
         if not name or not email or not password:
-            return "Please fill in all registration details."
+            return show_page("Please fill in all registration details.")
 
         hashed_password = generate_password_hash(password)
         conn = get_db_connection()
@@ -44,17 +50,20 @@ def register():
                 (name, email, hashed_password)
             )
             conn.commit()
-            return "Registration successful!"
+            return show_page("Registration successful!")
 
         except Exception as error:
             conn.rollback()
             print("Registration error:", error)
-            return "Registration failed. Please check your details."
+            return show_page(
+                "Registration failed. Please check your details."
+            )
 
         finally:
             conn.close()
 
-    return render_template('register.html')
+    return show_page()
+
 
 @app.route('/book/<int:event_id>', methods=['GET', 'POST'])
 def book(event_id):
@@ -65,15 +74,15 @@ def book(event_id):
         seats_text = request.form.get('seats')
 
         if not name or not email or not seats_text:
-            return "Please fill in all booking details."
+            return show_page("Please fill in all booking details.")
 
         try:
             seats = int(seats_text)
         except ValueError:
-            return "Please enter a valid number of seats."
+            return show_page("Please enter a valid number of seats.")
 
         if seats < 1:
-            return "Please select at least one seat."
+            return show_page("Please select at least one seat.")
 
         conn = get_db_connection()
 
@@ -85,7 +94,9 @@ def book(event_id):
 
             if user is None:
                 conn.rollback()
-                return "Please register with this name and email first."
+                return show_page(
+                    "Please register with this name and email first."
+                )
 
             event = conn.execute(
                 "SELECT id FROM events WHERE id = %s FOR UPDATE",
@@ -94,7 +105,7 @@ def book(event_id):
 
             if event is None:
                 conn.rollback()
-                return "Event not found."
+                return show_page("Event not found.")
 
             booking_key = f"{user['id']}-{event_id}"
 
@@ -105,9 +116,9 @@ def book(event_id):
 
             if existing:
                 conn.commit()
-                return (
+                return show_page(
                     f"Booking already exists. "
-                    f"Original booking ID: {existing['id']}, "
+                    f"Booking ID: {existing['id']}, "
                     f"Seats: {existing['seats']}"
                 )
 
@@ -122,7 +133,7 @@ def book(event_id):
 
             if result.rowcount != 1:
                 conn.rollback()
-                return "Not enough seats available."
+                return show_page("Not enough seats available.")
 
             cursor = conn.execute(
                 """
@@ -137,17 +148,20 @@ def book(event_id):
             booking_id = cursor.fetchone()['id']
             conn.commit()
 
-            return f"Booking successful! Booking ID: {booking_id}"
+            return show_page(
+                f"Booking successful! Booking ID: {booking_id}"
+            )
 
         except Exception as error:
             conn.rollback()
             print("Booking error:", error)
-            return "Booking failed. Please try again."
+            return show_page("Booking failed. Please try again.")
 
         finally:
             conn.close()
 
-    return f"Booking page for event {event_id}"
+    return show_page()
+
 
 if __name__ == '__main__':
     app.run(
