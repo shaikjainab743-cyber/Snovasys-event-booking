@@ -62,9 +62,6 @@ Set the DATABASE_URL environment variable with your PostgreSQL connection URL. K
 python app.py
 ```
 
-### 8. Open Website
-http://127.0.0.1:5000
-
 ## Live Website
 https://snovasys-event-booking-1.onrender.com/
 
